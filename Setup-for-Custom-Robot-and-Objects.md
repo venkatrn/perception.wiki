@@ -61,12 +61,12 @@ The final step to inform the actionlib server of your sensor topic, world frame,
 <pre>
 <b>input_cloud</b>: your_organized_point_cloud_topic
 <b>reference_frame</b>: world_frame (Note: world_frame's z-axis should be aligned with negative gravity)
-<b>camera_frame</b>: optical_frame_of_camera_generating_input_cloud
+<b>camera_frame</b>: frame_of_camera_generating_input_cloud (body frame convention: x forward, y left, z up)
 <b>table_height</b>: the z-distance (in reference_frame) representing a flat surface on which the objects are located
 <b>xmin, xmax, ymin, ymax</b>: the bounds (in reference_frame) within which all objects are located (the tighter the bounds, the smaller the run time usually)
 </pre>
 
-Note: if you have an RGB-D sensor, its likely that you want a "depth-registered" sensor topic, meaning the input_cloud is in the frame of the RGB camera. If so, make sure that the camera_frame is set to the RGB optical frame, and that the camera parameters (in the previous step) are the RGB camera parameters. Also, it's assumed that the TF tree has a transform from `camera_frame` to `reference_frame`. 
+Note: if you have an RGB-D sensor, its likely that you want a "depth-registered" sensor topic, meaning the input_cloud is in the frame of the RGB camera. If so, make sure that the camera_frame is set to the RGB camera body frame, and that the camera parameters (in the previous step) are the RGB camera parameters. Also, it's assumed that the TF tree has a transform from `camera_frame` to `reference_frame`. 
 
 To bring up the actionlib server, run
 ```
